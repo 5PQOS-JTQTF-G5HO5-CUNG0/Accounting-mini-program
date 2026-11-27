@@ -72,6 +72,8 @@ Page({
       this.closeWatchers();
       this.memberDocs = [];
       this.recordDocs = [];
+      // 先主动拉一次首帧数据立即渲染，不等 watch 首次推送（可能几秒）
+      await Promise.all([this.fetchMembers(), this.fetchRecords()]);
       this.watchMembers();
       this.watchRecords();
       // 开房后自动弹邀请窗，仅首次，避免 onShow 重复弹
@@ -112,6 +114,23 @@ Page({
     } catch (e) {
       this.fetchRecords();
     }
+  },
+
+  async fetchMembers() {
+    try {
+      const all = [];
+      while (true) {
+        const res = await db.collection('members')
+          .where({ roomId: this.roomId })
+          .skip(all.length)
+          .limit(20)
+          .get();
+        all.push.apply(all, res.data);
+        if (res.data.length < 20) break;
+      }
+      this.memberDocs = all;
+      this.applyData();
+    } catch (e) {}
   },
 
   async fetchRecords() {
