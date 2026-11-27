@@ -29,6 +29,26 @@
     </view>
   </view>
 
+  <view class="section-title">记分记录<text wx:if="{{recordCount}}" class="rec-total">共 {{recordCount}} 笔</text></view>
+
+  <view class="card record-card" wx:if="{{recordCount}}">
+    <scroll-view class="rec-scroll" scroll-y enable-flex>
+      <view class="rec-row" wx:for="{{records}}" wx:key="_id">
+        <view class="rec-main">
+          <text class="rec-name {{item.fromMe ? 'rec-me' : ''}}">{{item.fromName}}</text>
+          <text class="rec-arrow">→</text>
+          <text class="rec-name {{item.toMe ? 'rec-me' : ''}}">{{item.toName}}</text>
+        </view>
+        <view class="rec-right">
+          <text class="rec-delta">{{item.deltaText}}</text>
+          <text class="rec-time">{{item.time}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="card record-empty" wx:else>还没有记分，点上面的好友头像开始</view>
+
   <view class="bottom-space"></view>
 
   <view class="bottom-bar">

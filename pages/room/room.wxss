@@ -1,5 +1,14 @@
 /* ===== 房间页 · 潮玩撞色 ===== */
 
+/* 一屏铺满：头部与积分固定，记分记录吃剩余高度并内部滚动 */
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
 .room-head {
   background: var(--pink);
   color: #ffffff;
@@ -107,6 +116,105 @@
   font-size: 28rpx;
   font-weight: 700;
   text-align: center;
+}
+
+/* ===== 记分记录 ===== */
+
+.rec-total {
+  margin-left: 14rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.record-card {
+  padding: 6rpx 28rpx;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rec-scroll {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+}
+
+.rec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 2rpx dashed rgba(20, 20, 20, 0.16);
+}
+
+.rec-row:last-child {
+  border-bottom: none;
+}
+
+.rec-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+}
+
+.rec-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 260rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rec-name.rec-me {
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.rec-arrow {
+  margin: 0 14rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.rec-right {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.rec-delta {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.rec-time {
+  margin-left: 14rpx;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.record-empty {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 40rpx 24rpx;
 }
 
 .bottom-space {
