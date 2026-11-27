@@ -1,15 +1,28 @@
 <view class="page">
+  <view class="stats-hero">
+    <view class="stats-hero-title">战绩榜</view>
+    <view class="stats-hero-count">{{list.length}} 位玩家</view>
+  </view>
+
   <view wx:if="{{hasData}}">
-    <view wx:for="{{list}}" wx:key="name" class="card stat-card">
+    <view
+      wx:for="{{list}}"
+      wx:key="name"
+      class="card stat-card {{index === 0 ? 'champion' : ''}}"
+    >
       <view class="sc-top">
-        <text class="sc-name">{{item.name}}</text>
+        <view class="sc-left">
+          <view class="sc-rank">{{index + 1}}</view>
+          <text class="sc-name">{{item.name}}</text>
+          <view wx:if="{{item.isMe}}" class="me-tag">我</view>
+        </view>
         <text class="sc-net {{item.net > 0 ? 'pos' : (item.net < 0 ? 'neg' : '')}}">{{item.netText}}</text>
       </view>
       <view class="sc-sub">
-        <text>{{item.gameCount}} 个房间</text>
+        <text>{{item.gameCount}} 房间</text>
         <text>{{item.roundCount}} 局</text>
         <text>胜率 {{item.winRate}}%</text>
-        <text>单局最多 <text class="pos">+{{item.maxWinText}}</text> / <text class="neg">{{item.maxLossText}}</text></text>
+        <text>单局 +{{item.maxWinText}} / {{item.maxLossText}}</text>
       </view>
     </view>
   </view>

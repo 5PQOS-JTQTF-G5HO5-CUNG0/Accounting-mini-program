@@ -20,6 +20,7 @@ Page({
 
   onLoad(options) {
     this.code = options.code || '';
+    this.autoInvite = options.new === '1';
     this.openid = app.globalData.openid;
     if (!this.openid) {
       app.getOpenId().then(id => {
@@ -73,6 +74,11 @@ Page({
       this.recordDocs = [];
       this.watchMembers();
       this.watchRecords();
+      // 开房后自动弹邀请窗，仅首次，避免 onShow 重复弹
+      if (this.autoInvite && !this.inviteShown) {
+        this.inviteShown = true;
+        this.showQr();
+      }
     } catch (e) {
       wx.showToast({ title: '房间加载失败', icon: 'none' });
     }

@@ -1,76 +1,168 @@
-.st-title {
-  font-size: 32rpx;
+/* ===== 结算页 · 潮玩撞色 ===== */
+
+.settle-hero {
+  margin: 24rpx 24rpx 8rpx;
+  background: var(--ink);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28rpx 32rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.settle-hero-tag {
+  display: inline-block;
+  background: var(--pink);
+  border: 2rpx solid #ffffff;
+  border-radius: 6rpx;
+  padding: 4rpx 14rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #ffffff;
+  transform: rotate(-3deg);
+  letter-spacing: 1rpx;
+}
+
+.settle-hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--paper);
+  letter-spacing: 6rpx;
+  margin-top: 12rpx;
+  line-height: 1.1;
+}
+
+.settle-hero-sub {
+  font-size: 24rpx;
+  color: #ffffff;
+  opacity: 0.85;
+  margin-top: 8rpx;
+}
+
+.hero-deco {
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%) rotate(12deg);
+  font-size: 64rpx;
+  opacity: 0.25;
+}
+
+.settle-summary {
+  display: flex;
+  gap: 16rpx;
+  margin: 20rpx 24rpx 0;
+}
+
+.sum-item {
+  flex: 1;
+  background: #ffffff;
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 4rpx 4rpx 0 var(--ink);
+  padding: 16rpx 10rpx;
+  text-align: center;
+}
+
+.sum-label {
+  font-size: 22rpx;
+  color: var(--muted);
   font-weight: 500;
-  margin-bottom: 20rpx;
+}
+
+.sum-num {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-top: 4rpx;
+}
+
+.result-card {
+  margin: 24rpx 24rpx 32rpx;
+  padding: 20rpx 24rpx;
+}
+
+.st-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 16rpx;
+  letter-spacing: 1rpx;
 }
 
 .res-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14rpx 0;
-  border-top: 1rpx solid #F0F1F1;
+  padding: 18rpx 16rpx;
+  border: 2rpx solid var(--ink);
+  border-radius: var(--radius-sm);
+  margin-bottom: 14rpx;
+  background: #ffffff;
+}
+
+.res-row.champion {
+  background: #FFF8D6;
+  border-width: 3rpx;
+  box-shadow: 4rpx 4rpx 0 var(--ink);
+}
+
+.res-left {
+  display: flex;
+  align-items: center;
+}
+
+.res-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44rpx;
+  height: 44rpx;
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  margin-right: 14rpx;
+}
+
+.res-row.champion .res-medal {
+  background: var(--pink);
+}
+
+.winner-sticker {
+  display: inline-block;
+  background: var(--pink);
+  color: #ffffff;
+  border: 2rpx solid var(--ink);
+  border-radius: 6rpx;
+  font-size: 18rpx;
+  font-weight: 600;
+  padding: 2rpx 10rpx;
+  margin-left: 12rpx;
+  transform: rotate(-3deg);
 }
 
 .res-name {
   font-size: 30rpx;
+  font-weight: 600;
 }
 
 .res-net {
-  font-size: 30rpx;
-  font-weight: 500;
+  font-size: 34rpx;
+  font-weight: 700;
 }
 
 .flat-note {
   margin-top: 20rpx;
   text-align: center;
-  color: #888780;
+  color: var(--muted);
   font-size: 26rpx;
-}
-
-.transfer-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 30rpx 32rpx;
-}
-
-.t-from,
-.t-to {
-  font-size: 30rpx;
-  font-weight: 500;
-  width: 160rpx;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.t-to {
-  text-align: right;
-}
-
-.t-arrow {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  margin: 0 24rpx;
-}
-
-.t-line {
-  flex: 1;
-  height: 1rpx;
-  background: #B4B2A9;
-}
-
-.t-amount {
-  margin: 0 16rpx;
-  color: #0F6E56;
-  font-size: 30rpx;
   font-weight: 500;
 }
 
 .bottom-space {
-  height: 160rpx;
+  height: 180rpx;
 }
 
 .bottom-bar {
@@ -78,6 +170,19 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: #F6F7F8;
+  background: var(--paper);
+  border-top: 3rpx solid var(--ink);
   padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.bar-row .btn {
+  flex: 1;
+  min-width: 0;
 }

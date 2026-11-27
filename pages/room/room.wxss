@@ -1,3 +1,10 @@
+/* ===== 房间页 · 潮玩撞色 ===== */
+
+.room-head {
+  background: var(--pink);
+  color: #ffffff;
+}
+
 .rh-top {
   display: flex;
   align-items: center;
@@ -5,14 +12,28 @@
 }
 
 .rh-code {
-  font-size: 34rpx;
-  font-weight: 500;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+}
+
+.room-head .badge-on {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.room-head .badge-off {
+  background: #E6E2D0;
+  color: var(--muted);
 }
 
 .rh-sub {
   font-size: 24rpx;
-  color: #888780;
+  color: #ffffff;
+  opacity: 0.92;
   margin-top: 10rpx;
+  font-weight: 500;
 }
 
 .member-card {
@@ -41,12 +62,15 @@
   width: 96rpx;
   height: 96rpx;
   border-radius: 50%;
+  border: 3rpx solid var(--ink);
+  box-shadow: 3rpx 3rpx 0 var(--ink);
 }
 
 .avatar-ph2 {
-  background: #0F6E56;
+  background: var(--purple);
   color: #ffffff;
   font-size: 40rpx;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,20 +78,23 @@
 
 .me-flag {
   position: absolute;
-  right: -6rpx;
-  bottom: -2rpx;
-  background: #0F6E56;
+  right: -8rpx;
+  bottom: -4rpx;
+  background: var(--ink);
   color: #ffffff;
   font-size: 18rpx;
+  font-weight: 600;
   padding: 2rpx 10rpx;
   border-radius: 10rpx;
+  border: 2rpx solid #ffffff;
 }
 
 .m-name {
-  margin-top: 12rpx;
+  margin-top: 14rpx;
   width: 150rpx;
   font-size: 24rpx;
-  color: #444441;
+  color: var(--ink);
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -75,15 +102,15 @@
 }
 
 .m-net {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   width: 150rpx;
   font-size: 28rpx;
-  font-weight: 500;
+  font-weight: 700;
   text-align: center;
 }
 
 .bottom-space {
-  height: 220rpx;
+  height: 200rpx;
 }
 
 .bottom-bar {
@@ -91,22 +118,28 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: #F6F7F8;
+  background: var(--paper);
+  border-top: 3rpx solid var(--ink);
   padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 10;
 }
 
 .bar-row {
   display: flex;
   justify-content: space-between;
+  gap: 20rpx;
 }
 
 .bar-btn {
-  width: 48%;
+  flex: 1;
+  min-width: 0;
   box-sizing: border-box;
 }
 
 .btn-disabled {
-  opacity: 0.6;
+  background: #E6E2D0;
+  color: var(--muted);
+  box-shadow: 4rpx 4rpx 0 var(--muted);
 }
 
 .modal {
@@ -118,9 +151,10 @@
   right: 32rpx;
   top: 16rpx;
   font-size: 48rpx;
-  color: #888780;
+  color: var(--ink);
   padding: 8rpx;
   z-index: 2;
+  line-height: 1;
 }
 
 .me-row {
@@ -133,6 +167,7 @@
   width: 108rpx;
   height: 108rpx;
   border-radius: 50%;
+  border: 3rpx solid var(--ink);
 }
 
 .me-info {
@@ -141,17 +176,17 @@
 
 .me-name {
   font-size: 32rpx;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .me-net {
   margin-top: 8rpx;
   font-size: 30rpx;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .btn.danger {
-  background: #D85A30;
+  background: var(--red);
   color: #ffffff;
 }
 
@@ -173,11 +208,13 @@
   width: 108rpx;
   height: 108rpx;
   border-radius: 50%;
+  border: 3rpx solid var(--ink);
 }
 
 .pay-name {
   margin-top: 12rpx;
   font-size: 26rpx;
+  font-weight: 500;
   max-width: 200rpx;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -190,14 +227,15 @@
   flex-direction: column;
   align-items: center;
   font-size: 26rpx;
-  color: #888780;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .pay-arrow {
   margin-top: 10rpx;
   width: 120rpx;
-  height: 1rpx;
-  background: #B4B2A9;
+  height: 3rpx;
+  background: var(--ink);
   position: relative;
 }
 
@@ -205,17 +243,19 @@
   content: '';
   position: absolute;
   right: -2rpx;
-  top: -7rpx;
-  border-left: 14rpx solid #B4B2A9;
-  border-top: 7rpx solid transparent;
-  border-bottom: 7rpx solid transparent;
+  top: -8rpx;
+  border-left: 16rpx solid var(--ink);
+  border-top: 9rpx solid transparent;
+  border-bottom: 9rpx solid transparent;
 }
 
 .pay-input {
-  background: #F6F7F8;
-  border-radius: 12rpx;
+  background: var(--soft);
+  border: 3rpx solid var(--ink);
+  border-radius: var(--radius-sm);
   padding: 24rpx;
   font-size: 32rpx;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -233,21 +273,23 @@
   right: 32rpx;
   top: 20rpx;
   font-size: 48rpx;
-  color: #888780;
+  color: var(--ink);
   padding: 8rpx;
+  line-height: 1;
 }
 
 .qr-code {
-  font-size: 52rpx;
-  font-weight: 500;
+  font-size: 56rpx;
+  font-weight: 700;
   margin: 8rpx 0;
-  letter-spacing: 4rpx;
+  letter-spacing: 6rpx;
 }
 
 .qr-sub {
   font-size: 26rpx;
-  color: #888780;
+  color: var(--muted);
   margin-bottom: 28rpx;
+  font-weight: 500;
 }
 
 .qr-img {
@@ -256,7 +298,7 @@
 }
 
 .qr-fallback {
-  color: #888780;
+  color: var(--muted);
   font-size: 26rpx;
   line-height: 1.8;
   padding: 40rpx 0;
@@ -264,10 +306,13 @@
 
 .share-btn {
   margin-top: 32rpx;
-  background: #0F6E56;
+  background: var(--pink);
   color: #ffffff;
-  border-radius: 12rpx;
+  border: 3rpx solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 5rpx 5rpx 0 var(--ink);
   font-size: 30rpx;
+  font-weight: 600;
   padding: 22rpx 0;
   width: 100%;
 }

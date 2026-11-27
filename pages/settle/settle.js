@@ -8,7 +8,9 @@ Page({
     results: [],
     transfers: [],
     hasDebt: false,
-    allZero: false
+    allZero: false,
+    totalFlow: 0,
+    winnerName: '-'
   },
 
   onLoad(options) {
@@ -75,13 +77,19 @@ Page({
         to: nameOf[t.to] || '玩家',
         amountText: fmtNum(t.amount)
       }));
+      const allZero = results.every(r => Math.abs(r.net) < 0.005);
+
       wx.hideLoading();
+      const totalFlow = Math.round(records.reduce((sum, r) => sum + Math.abs(r.delta || 0), 0) * 100) / 100;
+      const winnerName = !allZero && results.length ? results[0].name : '打平';
       this.setData({
         room: room,
         results: results,
         transfers: transfers,
         hasDebt: transfers.length > 0,
-        allZero: results.every(r => Math.abs(r.net) < 0.005)
+        allZero: allZero,
+        totalFlow: totalFlow,
+        winnerName: winnerName
       });
     } catch (e) {
       wx.hideLoading();
@@ -92,6 +100,18 @@ Page({
         showCancel: false
       });
     }
+  },
+
+  onShareAppMessage() {
+    const code = (this.data.room && this.data.room.code) || '';
+    const win = (this.data.results || []).filter(r => r.net > 0.005);
+    const line = win.length
+      ? win.map(r => r.name + ' 赢 ' + r.netText).join('，')
+      : '本局打平';
+    return {
+      title: '聚会小本子 · 房号 ' + code + ' 战报：' + line,
+      path: '/pages/settle/settle?code=' + code
+    };
   },
 
   backHome() {

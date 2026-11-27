@@ -1,6 +1,6 @@
 {
   "compileType": "miniprogram",
-  "libVersion": "3.4.10",
+  "libVersion": "3.15.1",
   "appid": "wx34883ab1f36519db",
   "projectname": "paiju-ledger",
   "cloudfunctionRoot": "cloudfunctions/",

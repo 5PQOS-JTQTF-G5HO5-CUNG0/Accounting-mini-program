@@ -1,5 +1,59 @@
+/* ===== 首页 · 潮玩撞色 ===== */
+
+.hero {
+  margin: 24rpx 24rpx 8rpx;
+  background: var(--purple);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32rpx 32rpx 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--pink);
+  border: 2rpx solid var(--ink);
+  border-radius: 8rpx;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #ffffff;
+  transform: rotate(-3deg);
+  letter-spacing: 1rpx;
+}
+
+.hero-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 16rpx;
+  letter-spacing: 2rpx;
+  line-height: 1.2;
+}
+
+.hero-sub {
+  font-size: 24rpx;
+  color: #ffffff;
+  opacity: 0.9;
+  margin-top: 10rpx;
+}
+
+.hero-deco {
+  position: absolute;
+  right: -20rpx;
+  top: -30rpx;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 3rpx solid rgba(20, 20, 20, 0.15);
+}
+
 .profile-card {
   padding: 36rpx 32rpx 28rpx;
+  margin-top: 28rpx;
 }
 
 .profile-top {
@@ -12,12 +66,19 @@
   padding: 0;
   margin: 0;
   background: transparent;
-  border: none;
   line-height: 1;
   width: 128rpx;
   height: 128rpx;
+  min-width: 128rpx;
+  max-width: 128rpx;
   border-radius: 50%;
   overflow: hidden;
+  border: 3rpx solid var(--ink);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
 }
 
 .avatar-btn::after {
@@ -32,9 +93,10 @@
 }
 
 .avatar-ph {
-  background: #0F6E56;
+  background: var(--pink);
   color: #ffffff;
   font-size: 48rpx;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,13 +105,13 @@
 .nick-input {
   margin-top: 20rpx;
   font-size: 32rpx;
-  font-weight: 500;
+  font-weight: 600;
   text-align: center;
   min-height: 48rpx;
 }
 
 .nick-ph {
-  color: #B4B2A9;
+  color: var(--muted);
   font-weight: 400;
 }
 
@@ -58,7 +120,7 @@
   align-items: center;
   margin-top: 36rpx;
   padding-top: 28rpx;
-  border-top: 1rpx solid #F0F1F1;
+  border-top: 3rpx dashed #E6E2D0;
 }
 
 .ps-item {
@@ -68,26 +130,27 @@
 
 .ps-num {
   font-size: 44rpx;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .ps-label {
   margin-top: 6rpx;
   font-size: 24rpx;
-  color: #888780;
+  color: var(--muted);
 }
 
 .ps-divider {
-  width: 1rpx;
+  width: 3rpx;
   height: 56rpx;
-  background: #F0F1F1;
+  background: #E6E2D0;
 }
 
 .win-lose {
   margin-top: 24rpx;
   text-align: center;
   font-size: 26rpx;
-  color: #888780;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .save-row {
@@ -103,47 +166,67 @@
   display: flex;
   justify-content: space-between;
   margin: 32rpx 24rpx 0;
+  gap: 20rpx;
 }
 
 .btn.big {
-  width: 48%;
-  padding: 26rpx 0;
+  flex: 1;
+  min-width: 0;
+  padding: 30rpx 0;
   font-size: 32rpx;
   box-sizing: border-box;
 }
 
 .btn.ghost.big {
   background: #ffffff;
-  color: #0F6E56;
-  border: 1rpx solid #0F6E56;
+  color: var(--ink);
+}
+
+.code-card {
+  margin: 28rpx 24rpx 0;
+  padding: 28rpx;
+}
+
+.code-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 16rpx;
+  letter-spacing: 1rpx;
 }
 
 .code-row {
   display: flex;
   align-items: center;
-  margin: 24rpx 24rpx 0;
 }
 
 .code-input {
   flex: 1;
-  background: #ffffff;
-  border-radius: 12rpx;
+  background: var(--soft);
+  border: 3rpx solid var(--ink);
+  border-radius: var(--radius-sm);
   padding: 22rpx 28rpx;
-  font-size: 32rpx;
-  letter-spacing: 6rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+  color: var(--ink);
+  min-width: 0;
 }
 
 .code-go {
-  width: 160rpx;
+  width: 170rpx;
   margin-left: 20rpx;
   padding: 22rpx 0;
   font-size: 30rpx;
+  background: var(--pink);
+  color: #ffffff;
 }
 
 .tips {
-  margin: 40rpx 40rpx 0;
-  font-size: 24rpx;
-  color: #B4B2A9;
+  margin: 40rpx 40rpx 60rpx;
+  font-size: 22rpx;
+  color: var(--muted);
   line-height: 1.8;
   text-align: center;
+  font-weight: 500;
 }

@@ -84,6 +84,10 @@ Page({
     }
   },
 
+  onAvatarError() {
+    this.setData({ avatarUrl: '' });
+  },
+
   onChooseAvatar(e) {
     const temp = e.detail.avatarUrl;
     wx.cloud.uploadFile({
@@ -182,14 +186,16 @@ Page({
     if (!this.checkProfile()) return;
     wx.showLoading({ title: '开房中' });
     try {
+      // 一次查出所有在用房号，内存比对，避免多次串行数据库往返
+      const used = {};
+      try {
+        const all = await db.collection('rooms').where({ status: 'ongoing' }).field({ code: true }).limit(1000).get();
+        all.data.forEach(r => { used[r.code] = true; });
+      } catch (e) {}
       let code = '';
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 100; i++) {
         const cand = genCode();
-        const dup = await db.collection('rooms').where({ code: cand, status: 'ongoing' }).count();
-        if (dup.total === 0) {
-          code = cand;
-          break;
-        }
+        if (!used[cand]) { code = cand; break; }
       }
       if (!code) throw new Error('no code');
       const add = await db.collection('rooms').add({
@@ -217,7 +223,7 @@ Page({
         }
       } catch (e2) {}
       wx.hideLoading();
-      wx.navigateTo({ url: '/pages/room/room?code=' + code });
+      wx.navigateTo({ url: '/pages/room/room?code=' + code + '&new=1' });
     } catch (e) {
       wx.hideLoading();
       wx.showToast({ title: '开房失败，请检查云函数', icon: 'none' });

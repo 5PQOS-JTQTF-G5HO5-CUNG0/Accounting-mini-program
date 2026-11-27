@@ -1,4 +1,5 @@
 const db = wx.cloud.database();
+const app = getApp();
 const { fmtSigned } = require('../../utils/util');
 
 Page({
@@ -59,9 +60,18 @@ Page({
           if (-delta < from.maxLoss) from.maxLoss = -delta;
         }
       });
+      let myOpenid = app.globalData.openid || '';
+      if (!myOpenid) {
+        try {
+          myOpenid = await app.getOpenId();
+        } catch (e) {}
+      }
+
       const list = Object.keys(map).map(k => {
         const o = map[k];
         return {
+          openid: k,
+          isMe: k === myOpenid,
           name: o.name,
           net: o.net,
           netText: fmtSigned(o.net),
