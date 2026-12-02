@@ -1,7 +1,10 @@
 <view class="page" wx:if="{{room}}">
   <view class="card room-head">
     <view class="rh-top">
-      <text class="rh-code">房号 {{room.code}}</text>
+      <view class="rh-title-wrap">
+        <text class="rh-code">房号 {{room.code}}</text>
+        <text wx:if="{{room.status === 'ongoing'}}" class="rh-tip">记分结束请结束房间</text>
+      </view>
       <text class="badge {{room.status === 'ongoing' ? 'badge-on' : 'badge-off'}}">{{room.status === 'ongoing' ? '进行中' : '已结束'}}</text>
     </view>
     <view class="rh-sub">{{memberCount}} 位玩家 · 积分自动核算</view>
@@ -69,11 +72,16 @@
       <view class="qr-code">房号：{{room.code}}</view>
       <view class="qr-sub">微信扫描以下二维码进入房间</view>
       <image
-        wx:if="{{room.qrFileID}}"
+        wx:if="{{qrLocalPath || room.qrFileID}}"
         class="qr-img"
-        src="{{room.qrFileID}}"
+        src="{{qrLocalPath || room.qrFileID}}"
         show-menu-by-longpress="{{true}}"
+        binderror="onQrImgError"
       />
+      <view wx:elif="{{qrLoading}}" class="qr-loading">
+        <text class="qr-loading-title">小程序码生成中…</text>
+        <text class="qr-loading-tip">可先报房号或直接转发给好友</text>
+      </view>
       <view wx:else class="qr-fallback">二维码生成失败\n也可以直接输房号或点下方转发</view>
       <button class="share-btn" open-type="share">转发给好友</button>
     </view>

@@ -56,6 +56,61 @@
   margin-top: 28rpx;
 }
 
+.active-room-bar {
+  margin: 24rpx 24rpx 0;
+  padding: 22rpx 26rpx;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ar-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #00C48C;
+  border: 2rpx solid var(--ink);
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.ar-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.ar-code {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.ar-btn {
+  padding: 14rpx 28rpx;
+  background: var(--ink);
+  color: #FFE566;
+  border-radius: var(--radius-sm);
+  font-size: 26rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
 .profile-top {
   display: flex;
   flex-direction: column;

@@ -6,6 +6,17 @@
     <view class="hero-sub">随手记一记，输赢不费劲</view>
   </view>
 
+  <view wx:if="{{activeRoom}}" class="card active-room-bar" bindtap="rejoinActiveRoom">
+    <view class="ar-left">
+      <view class="ar-dot"></view>
+      <view class="ar-info">
+        <view class="ar-title">进行中的牌局</view>
+        <view class="ar-code">房号 {{activeRoom.code}}</view>
+      </view>
+    </view>
+    <view class="ar-btn">回到房间</view>
+  </view>
+
   <view class="card profile-card">
     <view class="profile-top">
       <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
@@ -19,14 +30,10 @@
         placeholder-class="nick-ph"
         value="{{nickname}}"
         bindinput="onNicknameInput"
+        bindblur="onNicknameInput"
       />
     </view>
-    <view class="profile-stats">
-      <view class="ps-item" bindtap="goStats">
-        <view class="ps-num">{{rank}}</view>
-        <view class="ps-label">好友排名</view>
-      </view>
-      <view class="ps-divider"></view>
+    <view class="profile-stats" bindtap="goStats">
       <view class="ps-item">
         <view class="ps-num {{totalNetText === '0' ? '' : (totalNetText[0] === '+' ? 'pos' : (totalNetText[0] === '-' ? 'neg' : ''))}}">{{totalNetText}}</view>
         <view class="ps-label">总积分</view>

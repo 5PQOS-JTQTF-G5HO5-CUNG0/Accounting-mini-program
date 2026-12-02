@@ -1,6 +1,7 @@
 const db = wx.cloud.database();
 const { minTransfers } = require('../../utils/settle');
 const { fmtNum, fmtSigned } = require('../../utils/util');
+const { getActiveRoom, clearActiveRoom } = require('../../utils/activeRoom');
 
 Page({
   data: {
@@ -9,8 +10,7 @@ Page({
     transfers: [],
     hasDebt: false,
     allZero: false,
-    totalFlow: 0,
-    winnerName: '-'
+    totalFlow: 0
   },
 
   onLoad(options) {
@@ -81,15 +81,13 @@ Page({
 
       wx.hideLoading();
       const totalFlow = Math.round(records.reduce((sum, r) => sum + Math.abs(r.delta || 0), 0) * 100) / 100;
-      const winnerName = !allZero && results.length ? results[0].name : '打平';
       this.setData({
         room: room,
         results: results,
         transfers: transfers,
         hasDebt: transfers.length > 0,
         allZero: allZero,
-        totalFlow: totalFlow,
-        winnerName: winnerName
+        totalFlow: totalFlow
       });
     } catch (e) {
       wx.hideLoading();
@@ -115,6 +113,10 @@ Page({
   },
 
   backHome() {
+    const active = getActiveRoom();
+    if (active && this.roomId && active.roomId === this.roomId) {
+      clearActiveRoom();
+    }
     wx.switchTab({ url: '/pages/index/index' });
   }
 });

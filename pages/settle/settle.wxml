@@ -15,23 +15,18 @@
       <view class="sum-label">总流水</view>
       <view class="sum-num">{{totalFlow}}</view>
     </view>
-    <view class="sum-item">
-      <view class="sum-label">赢家</view>
-      <view class="sum-num" style="font-size:26rpx;">{{winnerName}}</view>
-    </view>
   </view>
 
   <view class="card result-card">
     <view class="st-title">最终积分</view>
-    <view class="res-row {{index === 0 && !allZero ? 'champion' : ''}}" wx:for="{{results}}" wx:key="name">
+    <view class="res-row" wx:for="{{results}}" wx:key="name">
       <view class="res-left">
         <view class="res-medal">{{index + 1}}</view>
         <text class="res-name">{{item.name}}</text>
-        <view wx:if="{{index === 0 && !allZero}}" class="winner-sticker">WIN</view>
       </view>
       <text class="res-net {{item.net > 0 ? 'pos' : (item.net < 0 ? 'neg' : '')}}">{{item.netText}}</text>
     </view>
-    <view wx:if="{{allZero}}" class="flat-note">所有人打平，没有输赢</view>
+    <view wx:if="{{allZero}}" class="flat-note">没有输赢</view>
   </view>
 
   <view class="bottom-space"></view>

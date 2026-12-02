@@ -1,124 +1,305 @@
-/* ===== 战绩页 · 潮玩撞色 ===== */
+/* ===== 战绩页 · 潮玩撞色时间轴 ===== */
 
-.stats-hero {
-  margin: 24rpx 24rpx 8rpx;
-  background: var(--pink);
+.stats-page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 64rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部个人总览卡：白底 + 墨黑描边 + 硬投影 */
+.profile-card {
+  background: var(--card);
   border: var(--stroke) solid var(--ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 26rpx 32rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 28rpx 28rpx 26rpx;
+  margin-bottom: 24rpx;
 }
 
-.stats-hero-title {
-  font-size: 36rpx;
+.profile-top {
+  display: flex;
+  align-items: center;
+}
+
+.profile-left {
+  flex-shrink: 0;
+  margin-right: 22rpx;
+}
+
+.profile-avatar {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--ink);
+  background: var(--soft);
+  box-sizing: border-box;
+  display: block;
+}
+
+.profile-avatar-fallback {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--ink);
+  background: var(--pink);
+  color: #ffffff;
+  font-size: 42rpx;
   font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 2rpx;
-}
-
-.stats-hero-count {
-  background: #ffffff;
-  border: 2rpx solid var(--ink);
-  border-radius: 8rpx;
-  padding: 6rpx 16rpx;
-  font-size: 22rpx;
-  font-weight: 600;
-  color: var(--ink);
-  transform: rotate(3deg);
-}
-
-.stat-card {
-  padding: 28rpx 32rpx;
-  position: relative;
-  overflow: hidden;
-  margin: 20rpx 24rpx;
-}
-
-/* 冠军卡：金色高亮 */
-.stat-card.champion {
-  background: #FFF8D6;
-  border-width: 4rpx;
-  box-shadow: 8rpx 8rpx 0 var(--ink);
-}
-
-.me-tag {
-  display: inline-block;
-  background: var(--purple);
-  color: #ffffff;
-  font-size: 18rpx;
-  font-weight: 600;
-  padding: 2rpx 10rpx;
-  border-radius: 6rpx;
-  border: 2rpx solid var(--ink);
-  margin-left: 12rpx;
-  vertical-align: middle;
-}
-
-.sc-top {
+  box-sizing: border-box;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.sc-rank {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48rpx;
-  height: 48rpx;
-  background: var(--ink);
-  color: #ffffff;
-  border-radius: 12rpx;
-  font-size: 26rpx;
-  font-weight: 700;
-  margin-right: 16rpx;
 }
 
-.stat-card.champion .sc-rank {
-  background: var(--pink);
-}
-
-.sc-left {
-  display: flex;
-  align-items: center;
+.profile-main {
   flex: 1;
   min-width: 0;
 }
 
-.sc-name {
-  font-size: 32rpx;
-  font-weight: 600;
+.profile-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.profile-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.sc-net {
-  font-size: 36rpx;
+.profile-total {
+  font-size: 42rpx;
   font-weight: 700;
-  margin-left: 16rpx;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
-.sc-sub {
+.profile-total.is-flat {
+  color: var(--muted);
+}
+
+.profile-meta-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-top: 20rpx;
-  padding-top: 18rpx;
+  margin-top: 16rpx;
+  padding-top: 14rpx;
   border-top: 2rpx dashed #E6E2D0;
   font-size: 24rpx;
-  color: var(--muted);
   font-weight: 500;
-  flex-wrap: wrap;
-  gap: 8rpx;
+  color: var(--muted);
 }
 
-.stats-foot {
+.meta-item {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta-center {
   text-align: center;
-  font-size: 22rpx;
+}
+
+.meta-right {
+  text-align: right;
+  flex: 1.35;
+}
+
+/* 时间轴容器 */
+.timeline-wrap {
+  padding-top: 4rpx;
+}
+
+.year-section {
+  margin-bottom: 12rpx;
+}
+
+/* 左侧时间轴轨 */
+.axis-col {
+  width: 40rpx;
+  position: relative;
+  align-self: stretch;
+  flex-shrink: 0;
+  margin-right: 14rpx;
+}
+
+/* 年份节点行 */
+.year-row {
+  display: flex;
+  align-items: center;
+  height: 64rpx;
+  margin-bottom: 14rpx;
+}
+
+.year-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3rpx solid var(--paper);
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.axis-line-down {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  bottom: -14rpx;
+  width: 3rpx;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 20, 0.28);
+  z-index: 1;
+}
+
+.year-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 24rpx;
+  font-weight: 700;
+  padding: 6rpx 18rpx;
+  border-radius: 8rpx;
+  letter-spacing: 1rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 每场牌局行 */
+.game-row {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 20rpx;
+}
+
+.axis-line-full {
+  position: absolute;
+  left: 50%;
+  top: -20rpx;
+  bottom: 0;
+  width: 3rpx;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 20, 0.25);
+  z-index: 1;
+}
+
+.game-dot {
+  position: absolute;
+  left: 50%;
+  top: 40rpx;
+  transform: translate(-50%, -50%);
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--ink);
+  box-sizing: border-box;
+  background: var(--red);
+  z-index: 2;
+}
+
+.game-dot.lose {
+  background: var(--mint);
+}
+
+.game-dot.draw {
+  background: #E6E2D0;
+}
+
+/* 牌局卡片：潮玩描边 + 硬投影 */
+.game-card {
+  flex: 1;
+  min-width: 0;
+  background: var(--card);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 5rpx 5rpx 0 var(--ink);
+  padding: 24rpx 24rpx 22rpx;
+  box-sizing: border-box;
+}
+
+.game-card:active {
+  transform: translate(2rpx, 2rpx);
+  box-shadow: 3rpx 3rpx 0 var(--ink);
+}
+
+.game-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 贴纸风 赢/输/平 徽章 */
+.game-badge {
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid var(--ink);
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0 18rpx;
+  box-sizing: border-box;
+}
+
+.game-badge.win {
+  background: var(--red);
+}
+
+.game-badge.lose {
+  background: var(--mint);
+}
+
+.game-badge.draw {
+  background: #E6E2D0;
   color: var(--muted);
-  margin: 8rpx 24rpx 160rpx;
-  font-weight: 500;
+}
+
+.game-score {
+  min-width: 76rpx;
+  text-align: right;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.game-partners {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 2rpx dashed #E6E2D0;
+  font-size: 24rpx;
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.partners-prefix {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 6rpx;
 }

@@ -1,6 +1,14 @@
 const db = wx.cloud.database();
 const app = getApp();
 const { fmtSigned } = require('../../utils/util');
+const { saveProfileCache } = require('../../utils/profileCache');
+const { markStatsDirty } = require('../../utils/statsService');
+const {
+  isRoomExpired,
+  saveActiveRoom,
+  clearActiveRoom,
+  markRoomEndedSilently
+} = require('../../utils/activeRoom');
 
 Page({
   data: {
@@ -9,6 +17,8 @@ Page({
     memberCount: 0,
     members: [],
     showQr: false,
+    qrLoading: false,
+    qrLocalPath: '',
     showMe: false,
     myName: '',
     myAvatar: '',
@@ -24,6 +34,16 @@ Page({
     this.code = options.code || '';
     this.autoInvite = options.new === '1';
     this.openid = app.globalData.openid;
+
+    // 命中开房预载数据：首帧直接渲染房间并立即弹出邀请窗
+    const preload = app.globalData.preloadRoom;
+    if (preload && preload.code === this.code) {
+      app.globalData.preloadRoom = null;
+      this.skipNextOnShow = true;
+      this.initFromPreload(preload);
+      return;
+    }
+
     if (!this.openid) {
       app.getOpenId().then(id => {
         this.openid = id;
@@ -31,6 +51,61 @@ Page({
       }).catch(() => this.load());
     } else {
       this.load();
+    }
+  },
+
+  initFromPreload(preload) {
+    const room = preload.room;
+    const owner = preload.owner;
+    this.roomId = room._id;
+    this.openid = this.openid || owner.openid;
+    saveActiveRoom({ code: this.code, roomId: room._id, openid: this.openid });
+    this.inviteShown = true;
+    this.memberDocs = [Object.assign({ _id: '' }, owner)];
+    this.recordDocs = [];
+    this.memberSig = null;
+    this.recordSig = null;
+
+    this.setData({
+      room: room,
+      isOwner: true,
+      showQr: true,
+      qrLocalPath: preload.qrLocalPath || '',
+      qrLoading: !room.qrFileID && !preload.qrLocalPath
+    });
+    this.applyData();
+
+    // 启动实时监听与轮询兜底
+    this.watchRoom();
+    this.watchMembers();
+    this.watchRecords();
+    this.startDataPoll();
+
+    // 房主写库完成后同步真实 member._id
+    if (preload.memberPromise) {
+      preload.memberPromise.then(memberId => {
+        if (memberId && this.memberDocs.length && !this.memberDocs[0]._id) {
+          this.memberDocs[0]._id = memberId;
+          this.applyData();
+        }
+        this.fetchMembers();
+      }).catch(() => {});
+    }
+
+    // 小程序码异步生成完成后立即回填
+    if (preload.qrPromise) {
+      preload.qrPromise.then(fileID => {
+        if (fileID) {
+          this.setData({
+            'room.qrFileID': fileID,
+            qrLoading: false
+          });
+        } else {
+          this.setData({ qrLoading: false });
+        }
+      }).catch(() => {
+        this.setData({ qrLoading: false });
+      });
     }
   },
 
@@ -56,6 +131,10 @@ Page({
   },
 
   onShow() {
+    if (this.skipNextOnShow) {
+      this.skipNextOnShow = false;
+      return;
+    }
     if (this.roomId) this.load();
   },
 
@@ -67,6 +146,7 @@ Page({
         .limit(1)
         .get();
       if (!res.data.length) {
+        clearActiveRoom();
         wx.showToast({ title: '房间不存在', icon: 'none' });
         setTimeout(() => wx.navigateBack(), 1200);
         return;
@@ -77,12 +157,27 @@ Page({
         room: room,
         isOwner: room.ownerOpenid === this.openid
       });
-      // 房间已结束（比如对方 watch 漏推送、切后台回来），直接跳结算页
-      if (room.status === 'ended' && !this.settledNavigating) {
+      // 房间已结束或超过 24 小时惰性过期
+      if ((room.status === 'ended' || isRoomExpired(room)) && !this.settledNavigating) {
+        clearActiveRoom();
+        if (room.status !== 'ended' && room.ownerOpenid === this.openid) {
+          markRoomEndedSilently(room._id);
+        }
         this.settledNavigating = true;
-        wx.navigateTo({ url: '/pages/settle/settle?code=' + this.code });
+        if (room.status === 'ended') {
+          wx.navigateTo({ url: '/pages/settle/settle?code=' + this.code });
+        } else {
+          const recCnt = await db.collection('records').where({ roomId: room._id }).count().catch(() => ({ total: 0 }));
+          if (recCnt.total > 0) {
+            wx.redirectTo({ url: '/pages/settle/settle?code=' + this.code });
+          } else {
+            wx.showToast({ title: '房间已超时自动结束', icon: 'none' });
+            setTimeout(() => wx.navigateBack(), 1200);
+          }
+        }
         return;
       }
+      saveActiveRoom({ code: this.code, roomId: room._id, openid: this.openid });
       this.closeWatchers();
       this.memberDocs = [];
       this.recordDocs = [];
@@ -111,7 +206,15 @@ Page({
         onChange: snapshot => {
           const doc = (snapshot && snapshot.docs && snapshot.docs[0]) || null;
           if (!doc || this.settledNavigating) return;
-          if (doc.status !== this.data.room.status) this.setData({ room: doc });
+          if (
+            doc.status !== this.data.room.status ||
+            (doc.qrFileID && doc.qrFileID !== this.data.room.qrFileID)
+          ) {
+            this.setData({
+              room: doc,
+              qrLoading: doc.qrFileID ? false : this.data.qrLoading
+            });
+          }
           if (doc.status === 'ended') this.goSettle();
         },
         onError: () => this.startRoomPoll()
@@ -127,6 +230,7 @@ Page({
   goSettle() {
     if (this.settledNavigating) return;
     this.settledNavigating = true;
+    clearActiveRoom();
     this.clearRoomPoll();
     wx.navigateTo({ url: '/pages/settle/settle?code=' + this.code });
   },
@@ -373,6 +477,7 @@ Page({
           createdAt: db.serverDate()
         }
       });
+      markStatsDirty();
       wx.hideLoading();
       this.closePay();
       wx.showToast({ title: '已给 ' + target.nickname + ' 加 ' + amount + ' 分', icon: 'none' });
@@ -408,6 +513,8 @@ Page({
           })
         );
         Promise.all(jobs).then(() => {
+          saveProfileCache({ nickname: name });
+          markStatsDirty();
           wx.hideLoading();
           wx.showToast({ title: '已更新', icon: 'success' });
         }).catch(() => {
@@ -430,11 +537,13 @@ Page({
         if (!res.confirm) return;
         if (this.meDoc) {
           db.collection('members').doc(this.meDoc._id).remove().then(() => {
+            clearActiveRoom();
             wx.navigateBack();
           }).catch(() => {
             wx.showToast({ title: '退出失败', icon: 'none' });
           });
         } else {
+          clearActiveRoom();
           wx.navigateBack();
         }
       }
@@ -449,6 +558,13 @@ Page({
     this.setData({ showQr: false });
   },
 
+  onQrImgError() {
+    // 若本地缓存路径失效，自动回退到云端 fileID
+    if (this.data.qrLocalPath) {
+      this.setData({ qrLocalPath: '' });
+    }
+  },
+
   endRoom() {
     wx.showModal({
       title: '结束房间',
@@ -459,6 +575,8 @@ Page({
         db.collection('rooms').doc(this.roomId).update({
           data: { status: 'ended', endedAt: db.serverDate() }
         }).then(() => {
+          clearActiveRoom();
+          markStatsDirty();
           wx.hideLoading();
           this.goSettle();
         }).catch(() => {

@@ -101,12 +101,6 @@
   background: #ffffff;
 }
 
-.res-row.champion {
-  background: #FFF8D6;
-  border-width: 3rpx;
-  box-shadow: 4rpx 4rpx 0 var(--ink);
-}
-
 .res-left {
   display: flex;
   align-items: center;
@@ -124,23 +118,6 @@
   font-size: 22rpx;
   font-weight: 700;
   margin-right: 14rpx;
-}
-
-.res-row.champion .res-medal {
-  background: var(--pink);
-}
-
-.winner-sticker {
-  display: inline-block;
-  background: var(--pink);
-  color: #ffffff;
-  border: 2rpx solid var(--ink);
-  border-radius: 6rpx;
-  font-size: 18rpx;
-  font-weight: 600;
-  padding: 2rpx 10rpx;
-  margin-left: 12rpx;
-  transform: rotate(-3deg);
 }
 
 .res-name {

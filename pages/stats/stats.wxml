@@ -1,30 +1,77 @@
-<view class="page">
-  <view class="stats-hero">
-    <view class="stats-hero-title">战绩榜</view>
-    <view class="stats-hero-count">{{list.length}} 位玩家</view>
-  </view>
-
-  <view wx:if="{{hasData}}">
-    <view
-      wx:for="{{list}}"
-      wx:key="name"
-      class="card stat-card {{index === 0 ? 'champion' : ''}}"
-    >
-      <view class="sc-top">
-        <view class="sc-left">
-          <view class="sc-rank">{{index + 1}}</view>
-          <text class="sc-name">{{item.name}}</text>
-          <view wx:if="{{item.isMe}}" class="me-tag">我</view>
-        </view>
-        <text class="sc-net {{item.net > 0 ? 'pos' : (item.net < 0 ? 'neg' : '')}}">{{item.netText}}</text>
+<view class="stats-page">
+  <!-- 顶部个人信息与战绩总览卡 -->
+  <view class="profile-card">
+    <view class="profile-top">
+      <view class="profile-left">
+        <image
+          wx:if="{{avatarUrl}}"
+          class="profile-avatar"
+          src="{{avatarUrl}}"
+          mode="aspectFill"
+          binderror="onAvatarError"
+        />
+        <view wx:else class="profile-avatar-fallback">{{avatarChar}}</view>
       </view>
-      <view class="sc-sub">
-        <text>{{item.gameCount}} 房间</text>
-        <text>{{item.roundCount}} 局</text>
-        <text>胜率 {{item.winRate}}%</text>
-        <text>单局 +{{item.maxWinText}} / {{item.maxLossText}}</text>
+
+      <view class="profile-main">
+        <view class="profile-top-row">
+          <text class="profile-name">{{nickname}}</text>
+          <text class="profile-total {{totalNet > 0 ? 'pos' : (totalNet < 0 ? 'neg' : 'is-flat')}}">{{totalNetText}}</text>
+        </view>
+        <view class="profile-meta-row">
+          <text class="meta-item">赢 {{winCount}}</text>
+          <text class="meta-item meta-center">输 {{loseCount}}</text>
+          <text class="meta-item meta-right">胜率 {{winRateText}}</text>
+        </view>
       </view>
     </view>
   </view>
-  <view wx:else class="empty">还没有战绩\n去记几局牌吧</view>
+
+  <!-- 按年份时间轴战绩列表 -->
+  <view wx:if="{{hasData}}" class="timeline-wrap">
+    <view wx:for="{{yearGroups}}" wx:key="year" class="year-section">
+      <!-- 年份节点 -->
+      <view class="year-row">
+        <view class="axis-col">
+          <view class="year-dot"></view>
+          <view class="axis-line-down"></view>
+        </view>
+        <view class="year-pill">{{item.year}}</view>
+      </view>
+
+      <!-- 该年份下的每场牌局 -->
+      <view
+        wx:for="{{item.items}}"
+        wx:for-item="game"
+        wx:key="roomId"
+        class="game-row"
+      >
+        <view class="axis-col">
+          <view class="axis-line-full"></view>
+          <view class="game-dot {{game.resultType}}"></view>
+        </view>
+
+        <view
+          class="game-card"
+          data-code="{{game.roomCode}}"
+          data-can-open="{{game.canOpenSettle}}"
+          bindtap="openRoomDetail"
+        >
+          <view class="game-top">
+            <text class="game-title">{{game.timeText}} 房:{{game.roomCode}}</text>
+            <view class="game-badge {{game.resultType}}">{{game.resultLabel}}</view>
+            <text class="game-score">{{game.absScoreText}}</text>
+          </view>
+          <view class="game-partners">
+            <text class="partners-prefix">和</text>
+            <text class="partners-list">{{game.othersText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty">
+    还没有个人战绩\n去开房记几局牌吧
+  </view>
 </view>
